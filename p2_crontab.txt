@@ -53,6 +53,7 @@ Here are the steps to get started off.
 9. Getting error in cron.log. AWS CLI was missing so installed it from home dir.
    sudo apt update
    sudo apt install awscli 
+   (Enter Access Key Pair, Secret Access Key Pair, Def. Location, Def. format).
 
 10. Now the job had started running and generating aws_daily_report.sh and cron.log each minute.
 
