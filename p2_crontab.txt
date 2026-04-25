@@ -56,3 +56,11 @@ Here are the steps to get started off.
 
 10. Now the job had started running and generating aws_daily_report.sh and cron.log each minute.
 
+
+11. git status
+    git add .
+    git commit -m "Date and path changes"
+    git log ----- copy commit Id
+    git tag V1.1.0 <commit Id>
+    git push origin project
+    git push origin --tags
