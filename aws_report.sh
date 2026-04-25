@@ -4,9 +4,9 @@
 
 #!/bin/bash
 
-dt=`date +%d-%m-%Y` >> aws_daily_report.txt
+dt=`date +%d-%m-%Y` >> /home/ubuntu/my_projects/aws_daily_report.txtws_daily_report.txt
 
-echo 'run date is' $dt >> aws_daily_report.txt
+echo 'run date is' $dt >> /home/ubuntu/my_projects/aws_daily_report.txtws_daily_report.txt 
 
 set -x
 

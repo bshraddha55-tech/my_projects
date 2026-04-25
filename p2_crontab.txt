@@ -1,0 +1,58 @@
+##########################################################
+# Date : 25-04-2026
+# Purpose : Adding a shell script in crontab
+########################################################## 
+
+
+Here are the steps to get started off.
+
+
+1. Loggedin to EC2 instance through powershell
+
+   ssh -i "keypair.pem" ubuntu@ec2-publicip.compute-1.amazonaws.com
+
+2. Cloned git repo on to local
+
+   git clone "git_repo_code"
+
+3. Went to the path where the script aws_report.sh is present
+
+   cd /home/ubuntu/my_projects
+   ls -lrt 
+
+    Two observations:
+     a. aws_report.sh was not present
+     b. git branch gave only '*main' as output and not 'project' which was present in github
+
+4. Since I was not able to access 'project' branch through local, ran this command to switch to 'project' and access the   'aws_report.sh' file.
+
+   git checkout project
+
+5. Added code in cron tab 
+
+   crontab -e
+
+6. Added the changes in cron tab using nano editor
+
+   * * * * * /bin/bash /home/ubuntu/my_projects/aws_report.sh >> /home/ubuntu/my_projects/cron.log 2>&1
+   
+   Ctrl + O
+   Enter
+   Ctrl + X  (This will save the file) and the gives output as Cron installing
+
+7. Job was not getting triggered when ran separately understood that error in shebang synatx.So changes done here.
+
+   !#/bin/bash instead of #!/bin/bash.
+
+8. Now file was still not getting generated when checked each dir which home, ubuntu , my_projects, saw file in /home/ub   untu dir. Because '>> aws_daily_report.txt' was putting the file in /home/ubuntu dir.
+
+   >> /home/ubuntu/my_projects/aws_daily_report.txt (Changed to this) 
+
+   Also added few lines to capture date and time and added the above command so that the report can have when executed.
+
+9. Getting error in cron.log. AWS CLI was missing so installed it from home dir.
+   sudo apt update
+   sudo apt install awscli 
+
+10. Now the job had started running and generating aws_daily_report.sh and cron.log each minute.
+
